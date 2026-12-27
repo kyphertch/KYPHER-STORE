@@ -1,7 +1,9 @@
 "use server";
 
 import { refresh, updateTag } from "next/cache";
+import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { sendOrderAlert } from "./order-alert";
 
 type OrderInput = {
   key: string;
@@ -23,6 +25,8 @@ export async function placeOrder({ key, customer, items }: OrderInput) {
     return { error: error.code === "P0001" ? error.message : "We could not place your order. Check your details and try again." };
   }
   updateTag("products");
+  // Sent after the response, so a slow email never delays the customer.
+  after(() => sendOrderAlert(data as string, customer));
   return { reference: data as string };
 }
 
