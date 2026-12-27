@@ -1,8 +1,10 @@
+import { MessageCircle } from "lucide-react";
 import { notFound } from "next/navigation";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { StatusBadge } from "@/components/orders/OrderStatus";
 import { Button } from "@/components/common/Button";
 import { formatPrice } from "@/lib/utils/format-price";
+import { whatsappLink } from "@/lib/utils/whatsapp";
 import { saveOrder } from "@/services/admin";
 import { requireAdmin } from "@/services/session";
 
@@ -28,6 +30,10 @@ async function Order({ params, searchParams }: Props) {
       <p>{o.address}, {o.district}, {o.region}</p>
       {o.notes && <p>Note: {o.notes}</p>}
       <p>{o.payment_method === "cash" ? "Cash on Delivery" : "Mobile Money on Delivery"}</p>
+      <a href={whatsappLink(o)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-green-700 px-5 font-semibold text-white">
+        <MessageCircle aria-hidden className="size-5" /> Notify on WhatsApp
+      </a>
+      <p className="mt-1 text-sm">Save your changes first, so the message has the latest status and fee.</p>
       <ul className="my-4">{o.order_items.map((i: { id: number; product_name: string; quantity: number }) => <li key={i.id}>{i.quantity} × {i.product_name}</li>)}</ul>
       <form key={o.updated_at} action={saveOrder} className="flex flex-wrap items-end gap-3">
         <input type="hidden" name="reference" value={o.reference} />
