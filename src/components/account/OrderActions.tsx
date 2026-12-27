@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/common/Button";
@@ -28,7 +29,7 @@ export function OrderActions({ reference, canCancel, items }: Props) {
   return (
     <div className="mt-6 flex flex-wrap gap-3 print:hidden">
       <Button onClick={reorder}>Order again</Button>
-      <Button variant="outline" onClick={() => window.print()}>Print receipt</Button>
+      <Link href={`/account/orders/${reference}/receipt`} className="inline-flex min-h-11 items-center rounded-md border border-navy px-5 font-semibold text-navy">View receipt</Link>
       {canCancel && (
         <Button variant="outline" onClick={isConfirming ? cancel : () => setIsConfirming(true)}>
           {isConfirming ? "Yes, cancel this order" : "Cancel order"}

@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { StatusBadge } from "@/components/orders/OrderStatus";
@@ -34,6 +35,7 @@ async function Order({ params, searchParams }: Props) {
         <MessageCircle aria-hidden className="size-5" /> Notify on WhatsApp
       </a>
       <p className="mt-1 text-sm">Save your changes first, so the message has the latest status and fee.</p>
+      <Link href={`/account/orders/${o.reference}/receipt`} className="mt-3 block font-semibold underline">View receipt</Link>
       <ul className="my-4">{o.order_items.map((i: { id: number; product_name: string; quantity: number }) => <li key={i.id}>{i.quantity} × {i.product_name}</li>)}</ul>
       <form key={o.updated_at} action={saveOrder} className="flex flex-wrap items-end gap-3">
         <input type="hidden" name="reference" value={o.reference} />
