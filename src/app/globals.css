@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b2244;
+  --color-electric: #0a66ff;
+  --color-surface: #f3f5f7;
+  --color-charcoal: #202428;
+  --color-white: #ffffff;
+  --font-sans: "Source Sans 3 Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-charcoal);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #18212c;
+
+  body { background: #0f141b; color: #e6e9ee; }
+  .text-navy { color: #cfe0ff; }
+  .text-charcoal { color: #e6e9ee; }
+  .border-navy { border-color: #7f9bc9; }
+  .bg-white { background: #18212c; color: #e6e9ee; }
+  .text-slate-600 { color: #a5afbd; }
+  .text-red-700 { color: #ff9b9b; }
+  .text-green-700 { color: #7ddc9a; }
+  .border-slate-200, .border-slate-300, .divide-slate-200 > * { border-color: #2c3746; }
+}
+
+@media print {
+  header, footer { display: none !important; }
+}
