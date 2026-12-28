@@ -1,3 +1,4 @@
+import { T } from "@/components/common/T";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { mainNavigation } from "@/config/navigation";
@@ -9,12 +10,12 @@ export function Footer() {
       <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:justify-between">
         <div>
           <p className="font-bold">{siteConfig.name}</p>
-          <p className="mt-1">{siteConfig.description}</p>
+          <p className="mt-1"><T en="Electronics retail in Tanzania." sw="Duka la vifaa vya umeme Tanzania." /></p>
         </div>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {mainNavigation.map(({ label, href }) => (
-              <li key={href}><Link href={href} className="hover:underline">{label}</Link></li>
+            {mainNavigation.map(({ label, sw, href }) => (
+              <li key={href}><Link href={href} className="hover:underline"><T en={label} sw={sw} /></Link></li>
             ))}
           </ul>
         </nav>

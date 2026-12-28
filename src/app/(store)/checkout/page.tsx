@@ -1,3 +1,4 @@
+import { T } from "@/components/common/T";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -10,7 +11,7 @@ export const metadata = { title: "Checkout" };
 export default function CheckoutPage() {
   return (
     <Container className="max-w-2xl py-12">
-      <h1 className="mb-6 text-3xl font-bold text-navy">Checkout</h1>
+      <h1 className="mb-6 text-3xl font-bold text-navy"><T en="Checkout" sw="Kamilisha oda" /></h1>
       <Suspense fallback={<p>Loading…</p>}>
         <SignedInCheckout />
       </Suspense>

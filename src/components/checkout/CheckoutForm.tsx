@@ -1,8 +1,11 @@
 "use client";
 
+import { OrderSummary } from "@/components/orders/OrderSummary";
+import { PlaceOrderButton } from "@/components/checkout/PlaceOrderButton";
+import { T } from "@/components/common/T";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { OrderTotals } from "@/components/cart/OrderTotals";
 import { Button } from "@/components/common/Button";
 import { TextField } from "@/components/common/TextField";
@@ -18,9 +21,18 @@ export function CheckoutForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  // What was ordered, kept on screen while the tick shows after the cart is emptied.
+  const [sent, setSent] = useState<{ items: typeof items; subtotal: number } | null>(null);
+
+  // Next.js keeps this page alive when you leave it, so start fresh next time.
+  useEffect(() => () => {
+    setSent(null);
+    setIsReviewing(false);
+    setIsSending(false);
+  }, []);
 
   if (isLoading) return <p>Loading…</p>;
-  if (!items.length) return <p>Your cart is empty. <Link href="/products" className="underline">Browse products</Link></p>;
+  if (!items.length && !sent) return <p>Your cart is empty. <Link href="/products" className="underline">Browse products</Link></p>;
 
   function review(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,7 +48,10 @@ export function CheckoutForm() {
     try {
       const result = await placeOrder({ key, customer: details, items: items.map((i) => ({ id: i.product.id, quantity: i.quantity })) });
       if (result.reference) {
+        setSent({ items, subtotal });
+        setKey(""); // The next order must get its own key.
         clear();
+        await new Promise((resolve) => setTimeout(resolve, 1400));
         router.push(`/account/orders/${result.reference}?placed=1`);
         return;
       } else {
@@ -51,16 +66,23 @@ export function CheckoutForm() {
   if (isReviewing) {
     return (
       <div>
-        <h2 className="text-xl font-bold text-navy">Review your details</h2>
-        {error && <p role="alert" className="mt-2 font-semibold text-red-700">{error}</p>}
-        <p className="mt-3">{details.name}, {details.phone}</p>
-        <p>{details.address}, {details.district}, {details.region}</p>
-        <p>{details.payment === "cash" ? "Cash on Delivery" : "Mobile Money on Delivery"}</p>
-        <ul className="mt-3">{items.map((i) => <li key={i.product.id}>{i.quantity} × {i.product.name}</li>)}</ul>
-        <OrderTotals subtotal={subtotal} />
+        <h2 className="text-2xl font-bold text-navy"><T en="Check your order" sw="Hakiki oda yako" /></h2>
+        {error && (
+          <p role="alert" className="mt-3 rounded-md bg-red-100 p-3 font-semibold text-red-900">
+            {error === "The store is not taking orders yet" ? <T en="The store is not taking orders right now." sw="Duka halipokei oda kwa sasa." /> : error}
+          </p>
+        )}
+        <OrderSummary
+          customer={`${details.name}, ${details.phone}`}
+          address={`${details.address}, ${details.district}, ${details.region}`}
+          payment={details.payment === "cash" ? <T en="Cash on delivery" sw="Taslimu mzigo ukifika" /> : <T en="Mobile money on delivery" sw="Simu mzigo ukifika" />}
+          items={(sent?.items ?? items).map((i) => ({ key: i.product.id, name: i.product.name, quantity: i.quantity, price: i.product.price }))}
+          subtotal={sent?.subtotal ?? subtotal}
+          deliveryFee={null}
+        />
         <div className="mt-4 flex gap-3">
-          <Button disabled={isSending} onClick={send}>{isSending ? "Placing order…" : "Place order"}</Button>
-          <Button variant="outline" disabled={isSending} onClick={() => setIsReviewing(false)}>Edit details</Button>
+          <PlaceOrderButton state={sent ? "done" : isSending ? "sending" : "idle"} onClick={send} />
+          {!isSending && <Button variant="outline" onClick={() => setIsReviewing(false)}><T en="Edit details" sw="Rekebisha" /></Button>}
         </div>
       </div>
     );
@@ -68,24 +90,24 @@ export function CheckoutForm() {
 
   return (
     <form onSubmit={review} className="grid gap-4">
-      <TextField label="Full name" name="name" autoComplete="name" required defaultValue={details.name} />
-      <TextField label="Phone number (e.g. 0712345678)" name="phone" type="tel" autoComplete="tel" required pattern="(\+255|0)[67][0-9]{8}" defaultValue={details.phone} />
-      <TextField label="Email (optional)" name="email" type="email" autoComplete="email" defaultValue={details.email} />
-      <TextField label="Region" name="region" required defaultValue={details.region} />
-      <TextField label="District" name="district" required defaultValue={details.district} />
-      <TextField label="Delivery address" name="address" required defaultValue={details.address} />
-      <TextField label="Delivery instructions (optional)" name="notes" defaultValue={details.notes} />
+      <TextField label={<T en="Full name" sw="Jina kamili" />} name="name" autoComplete="name" required defaultValue={details.name} />
+      <TextField label={<T en="Phone number (e.g. 0712345678)" sw="Namba ya simu (mfano 0712345678)" />} name="phone" type="tel" autoComplete="tel" required pattern="(\+255|0)[67][0-9]{8}" defaultValue={details.phone} />
+      <TextField label={<T en="Email (optional)" sw="Barua pepe (si lazima)" />} name="email" type="email" autoComplete="email" defaultValue={details.email} />
+      <TextField label={<T en="Region" sw="Mkoa" />} name="region" required defaultValue={details.region} />
+      <TextField label={<T en="District" sw="Wilaya" />} name="district" required defaultValue={details.district} />
+      <TextField label={<T en="Delivery address" sw="Mtaa au eneo ulipo" />} name="address" required defaultValue={details.address} />
+      <TextField label={<T en="Delivery instructions (optional)" sw="Maelezo ya ziada (si lazima)" />} name="notes" defaultValue={details.notes} />
       <fieldset>
-        <legend className="font-semibold">Payment on delivery</legend>
+        <legend className="font-semibold"><T en="Payment on delivery" sw="Utalipaje mzigo ukifika?" /></legend>
         {[["cash", "Cash on Delivery"], ["mobile_money", "Mobile Money on Delivery"]].map(([option, label]) => (
           <label key={option} className="mt-2 flex gap-2">
             <input type="radio" name="payment" value={option} required defaultChecked={details.payment === option} />
-            {label}
+            {option === "cash" ? <T en={label} sw="Pesa taslimu" /> : <T en={label} sw="Pesa kwa simu" />}
           </label>
         ))}
       </fieldset>
       <OrderTotals subtotal={subtotal} />
-      <Button type="submit">Review details</Button>
+      <Button type="submit"><T en="Review details" sw="Hakiki oda" /></Button>
     </form>
   );
 }

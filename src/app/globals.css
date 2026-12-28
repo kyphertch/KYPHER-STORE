@@ -38,3 +38,12 @@
 @media print {
   header, footer { display: none !important; }
 }
+
+.lang-sw, [data-lang="sw"] .lang-en { display: none; }
+[data-lang="sw"] .lang-sw { display: inline; }
+
+.trace { stroke-dasharray: 30 70; animation: trace 1.3s linear infinite; }
+.pop { animation: pop 0.45s ease-out both; }
+@keyframes trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.25); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .trace { animation-duration: 4s; } .pop { animation: none; } }

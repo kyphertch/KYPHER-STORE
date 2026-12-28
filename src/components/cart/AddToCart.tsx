@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/common/T";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/common/Button";
@@ -20,7 +21,7 @@ export function AddToCart({ id, stock }: { id: string; stock: number }) {
           disabled={cart.isLoading || !Number.isInteger(quantity) || quantity < 1 || quantity > available}
           onClick={() => { cart.setQuantity(id, inCart + quantity); setAdded(true); }}
         >
-          Add to cart
+          <T en="Add to cart" sw="Weka kwenye kikapu" />
         </Button>
       </div>
       <p role="status" className="mt-2">

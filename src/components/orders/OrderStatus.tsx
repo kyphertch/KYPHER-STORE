@@ -1,12 +1,13 @@
+import { T } from "@/components/common/T";
 import { CheckCircle2, Clock, PackageCheck, PackageOpen, Truck, XCircle } from "lucide-react";
 
 const statuses = {
-  pending: { label: "Order placed", message: "We have your order and will confirm it soon.", icon: Clock, style: "bg-amber-100 text-amber-900" },
-  confirmed: { label: "Confirmed", message: "Your order is confirmed.", icon: CheckCircle2, style: "bg-blue-100 text-blue-900" },
-  processing: { label: "Being prepared", message: "We are packing your items.", icon: PackageOpen, style: "bg-indigo-100 text-indigo-900" },
-  shipped: { label: "On the way", message: "Your order is on its way. Keep your phone close.", icon: Truck, style: "bg-sky-100 text-sky-900" },
-  delivered: { label: "Delivered", message: "Your order has arrived. Thank you for shopping with us.", icon: PackageCheck, style: "bg-green-100 text-green-900" },
-  cancelled: { label: "Cancelled", message: "This order was cancelled.", icon: XCircle, style: "bg-red-100 text-red-900" },
+  pending: { label: <T en="Order placed" sw="Imepokelewa" />, message: <T en="We have your order and will confirm it soon." sw="Tumepokea oda yako. Tutaithibitisha karibuni." />, icon: Clock, style: "bg-amber-100 text-amber-900" },
+  confirmed: { label: <T en="Confirmed" sw="Imethibitishwa" />, message: <T en="Your order is confirmed." sw="Oda yako imethibitishwa." />, icon: CheckCircle2, style: "bg-blue-100 text-blue-900" },
+  processing: { label: <T en="Being prepared" sw="Inaandaliwa" />, message: <T en="We are packing your items." sw="Tunaandaa mzigo wako." />, icon: PackageOpen, style: "bg-indigo-100 text-indigo-900" },
+  shipped: { label: <T en="On the way" sw="Iko njiani" />, message: <T en="Your order is on its way. Keep your phone close." sw="Mzigo wako uko njiani. Kaa karibu na simu." />, icon: Truck, style: "bg-sky-100 text-sky-900" },
+  delivered: { label: <T en="Delivered" sw="Imefika" />, message: <T en="Your order has arrived. Thank you for shopping with us." sw="Mzigo umefika. Asante kwa kununua kwetu." />, icon: PackageCheck, style: "bg-green-100 text-green-900" },
+  cancelled: { label: <T en="Cancelled" sw="Imefutwa" />, message: <T en="This order was cancelled." sw="Oda hii imefutwa." />, icon: XCircle, style: "bg-red-100 text-red-900" },
 };
 type Status = keyof typeof statuses;
 const steps: Status[] = ["pending", "confirmed", "processing", "shipped", "delivered"];

@@ -1,11 +1,11 @@
+import { OrderSummary } from "@/components/orders/OrderSummary";
+import { T } from "@/components/common/T";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { OrderActions } from "@/components/account/OrderActions";
 import { OrderProgress } from "@/components/orders/OrderStatus";
 import { Container } from "@/components/common/Container";
-import { deliveryNote } from "@/config/delivery";
-import { formatPrice } from "@/lib/utils/format-price";
 import { requireUser } from "@/services/session";
 
 export const metadata = { title: "Order details" };
@@ -28,7 +28,7 @@ async function Order({ params, searchParams }: Props) {
   const { supabase, userId } = await requireUser();
   const { data: order } = await supabase
     .from("orders")
-    .select("reference, created_at, status, payment_status, subtotal, delivery_fee, delivery_fee_set, total, address, district, region, order_items(id, product_id, product_name, quantity, unit_price)")
+    .select("reference, customer_name, phone, created_at, status, payment_status, subtotal, delivery_fee, delivery_fee_set, total, address, district, region, order_items(id, product_id, product_name, quantity, unit_price)")
     .eq("reference", reference)
     .eq("user_id", userId)
     .maybeSingle();
@@ -40,20 +40,17 @@ async function Order({ params, searchParams }: Props) {
       <h1 className="text-3xl font-bold text-navy">Order {order.reference}</h1>
       <p className="mt-3">Ordered: {new Date(order.created_at).toLocaleDateString("en-GB", { timeZone: "Africa/Dar_es_Salaam" })}</p>
       <OrderProgress status={order.status} />
-      <p>Payment: {order.payment_status === "paid" ? "Paid" : "To be paid on delivery"}</p>
-      <p>Deliver to: {order.address}, {order.district}, {order.region}</p>
-      <ul className="my-4 divide-y divide-slate-200">
-        {order.order_items.map((item) => (
-          <li key={item.id} className="py-2">{item.quantity} × {item.product_name}, {formatPrice(item.unit_price)} each
-            {order.status === "delivered" && item.product_id && <Link href={`/products/${item.product_id}`} className="ml-2 underline print:hidden">Review</Link>}</li>
-        ))}
-      </ul>
-      <p>Items: {formatPrice(order.subtotal)}</p>
-      <p>Delivery: {order.delivery_fee_set ? formatPrice(order.delivery_fee) : "To be confirmed"}</p>
-      <p className="font-bold">{order.delivery_fee_set ? "Total" : "Total before delivery"}: {formatPrice(order.total)}</p>
-      {!order.delivery_fee_set && order.status !== "cancelled" && (
-        <p role="note" className="mt-2 rounded-md bg-amber-100 p-3 text-amber-900">{deliveryNote}</p>
-      )}
+      <OrderSummary
+        customer={`${order.customer_name}, ${order.phone}`}
+        address={`${order.address}, ${order.district}, ${order.region}`}
+        payment={order.payment_status === "paid" ? <T en="Paid" sw="Imelipwa" /> : <T en="Pay on delivery" sw="Lipa mzigo ukifika" />}
+        items={order.order_items.map((i) => ({ key: String(i.id), name: i.product_name, quantity: i.quantity, price: i.unit_price }))}
+        subtotal={order.subtotal}
+        deliveryFee={order.delivery_fee_set ? order.delivery_fee : null}
+      />
+      {order.status === "delivered" && order.order_items.map((i) => i.product_id && (
+        <Link key={i.id} href={`/products/${i.product_id}`} className="block underline"><T en="Review" sw="Toa maoni" />: {i.product_name}</Link>
+      ))}
       <OrderActions
         reference={order.reference}
         canCancel={order.status === "pending" && order.payment_status === "unpaid"}

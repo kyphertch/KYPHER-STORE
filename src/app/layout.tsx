@@ -3,7 +3,7 @@ import "@fontsource-variable/source-sans-3";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-const themeScript = `let t;try{t=localStorage.getItem("kypher-theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
+const themeScript = `let t;try{t=localStorage.getItem("kypher-theme")}catch(e){}try{document.documentElement.dataset.lang=localStorage.getItem("kypher-lang")||"en"}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
