@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { T } from "@/components/common/T";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
@@ -24,6 +25,9 @@ export function Footer() {
           </ul>
         </nav>
       </Container>
+      <p className="border-t border-white/20 py-4 text-center text-sm">
+        <T en="Designed and built by" sw="Imetengenezwa na" /> {brand.builtBy}
+      </p>
     </footer>
   );
 }

@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 // Server only: reads secret keys. Imported by the order server action.
 export async function sendOrderAlert(reference: string, customer: Record<string, string>) {
   const { RESEND_API_KEY, ORDER_ALERT_EMAIL, NEXT_PUBLIC_SITE_URL } = process.env;
@@ -8,7 +9,7 @@ export async function sendOrderAlert(reference: string, customer: Record<string,
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: "KYPHER STORE <onboarding@resend.dev>",
+        from: `${brand.name} <onboarding@resend.dev>`,
         to: ORDER_ALERT_EMAIL,
         subject: `New order ${reference}`,
         text: [

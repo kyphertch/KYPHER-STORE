@@ -1,9 +1,10 @@
+import { brand } from "@/config/brand";
 import { LegalPage, type Section } from "@/components/legal/LegalPage";
 
 export const metadata = { title: "Privacy policy" };
 
 const sections: Section[] = [
-  ["Who is responsible", ["KYPHER STORE decides how your personal information is used on this website, and handles it under the Personal Data Protection Act of Tanzania."]],
+  ["Who is responsible", [`${brand.name} decides how your personal information is used on this website, and handles it under the Personal Data Protection Act of Tanzania.`]],
   ["What we collect", ["Account details: name, phone number, email and password (stored in scrambled form).", "Order details: items, delivery region, district, address, instructions, payment choice and order history.", "Reviews you write. Your first name is shown publicly with your review."]],
   ["Why we use it", ["To create your account, deliver orders, contact you, give receipts, handle returns and prevent fraud.", "To keep records the law requires. We do not sell your information."]],
   ["Who receives it", ["Our staff and whoever delivers your order, only as needed.", "Service providers: Supabase (database and sign-in), Vercel (website hosting), Resend (order alerts to us) and WhatsApp when we message you.", "Authorities, when the law requires it."]],

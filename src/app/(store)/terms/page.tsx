@@ -1,13 +1,14 @@
+import { brand } from "@/config/brand";
 import { LegalPage, type Section } from "@/components/legal/LegalPage";
 
 export const metadata = { title: "Terms and conditions" };
 
 const sections: Section[] = [
-  ["About these terms", ["KYPHER STORE is a single-seller electronics shop serving customers in Tanzania. These terms apply when you use this website or place an order. The laws of Tanzania apply."]],
+  ["About these terms", [`${brand.name} is a single-seller electronics shop serving customers in Tanzania. These terms apply when you use this website or place an order. The laws of Tanzania apply.`]],
   ["Your account", ["You need an account to order. Give correct details and keep your password private.", "Tell us quickly if you think someone else is using your account. We may suspend accounts used for fraud or false orders."]],
   ["Prices and orders", ["Prices are in Tanzanian shillings (TZS). The delivery fee is extra and depends on distance.", "Placing an order is a request to buy. It is accepted when we confirm it. We may decline it, for example if an item is out of stock or a price is clearly wrong."]],
   ["Delivery", ["We add the delivery fee after you order and contact you to agree on it. You may cancel if you do not accept the fee.", "We deliver within 30 days of your order unless we agree otherwise with you. If we cannot, you may cancel, and we return any money paid."]],
-  ["Payment", ["You pay by cash or mobile money when the goods are delivered. Pay only to KYPHER STORE and keep your receipt."]],
+  ["Payment", [`You pay by cash or mobile money when the goods are delivered. Pay only to ${brand.name} and keep your receipt.`]],
   ["Cancelling and returns", [
     "Before delivery, you can cancel a pending order from your account, or contact us.",
     "After delivery, you may cancel within 7 days of receiving the goods, as provided by the Electronic Transactions Act. Contact us, and return the item unused and complete, with its accessories and packaging where possible.",

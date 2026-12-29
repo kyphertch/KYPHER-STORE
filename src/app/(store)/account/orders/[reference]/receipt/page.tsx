@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrintButton } from "@/components/orders/PrintButton";
@@ -46,13 +47,14 @@ async function Receipt({ params }: Props) {
     <>
       <article className="mx-auto max-w-sm bg-[#ffffff] p-6 font-mono text-sm text-[#111111] shadow-md print:max-w-[80mm] print:p-0 print:shadow-none">
         <div className="text-center">
-          <h1 className="text-xl font-bold tracking-widest">KYPHER STORE</h1>
+          <h1 className="text-xl font-bold tracking-widest">{brand.name}</h1>
           <p>Electronics retail, Tanzania</p>
           {store.contact_phone && <p>Tel: {store.contact_phone}</p>}
           {store.contact_email && <p className="break-all">{store.contact_email}</p>}
         </div>
         <div className={rule} />
         <p className="text-center font-bold">{title}</p>
+        {brand.isDemo && <p className="text-center">DEMO ONLY. NOT A REAL SALE.</p>}
         <div className={rule} />
         <Row label="No." value={o.reference} />
         <Row label="Date" value={date} />

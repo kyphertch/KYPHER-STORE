@@ -1,3 +1,5 @@
+import { brand } from "@/config/brand";
+import { T } from "@/components/common/T";
 import type { Metadata } from "next";
 import "@fontsource-variable/source-sans-3";
 import { siteConfig } from "@/config/site";
@@ -26,7 +28,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
       </head>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        {brand.isDemo && (
+          <p className="bg-amber-200 px-4 py-1.5 text-center text-sm font-semibold text-amber-950 print:hidden">
+            <T en="Demo store: orders are not real." sw="Duka la majaribio: oda si za kweli." />
+          </p>
+        )}
+        {children}
+      </body>
     </html>
   );
 }

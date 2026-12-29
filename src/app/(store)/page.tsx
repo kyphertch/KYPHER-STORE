@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { T } from "@/components/common/T";
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
@@ -32,7 +33,7 @@ export default async function HomePage() {
         <Container className="relative py-14">
           <h1 className="flex items-center gap-4">
             <LogoMark className="size-20 shrink-0 rounded-xl ring-1 ring-white/40 sm:size-28" />
-            <span className="text-4xl font-bold leading-none sm:text-6xl">KYPHER<br />STORE</span>
+            <span className="text-4xl font-bold leading-none sm:text-6xl">{brand.name}</span>
           </h1>
           <p className="mt-6 max-w-xl text-2xl font-semibold sm:text-3xl"><T en="Quality electronics. Pay when it arrives." sw="Vifaa bora. Lipa mzigo ukifika." /></p>
           <p className="mt-3 max-w-md"><T en="Phones, computers, TVs and accessories for your home, study and business in Tanzania." sw="Simu, kompyuta, TV na vifaa vingine kwa nyumbani, masomo na biashara." /></p>

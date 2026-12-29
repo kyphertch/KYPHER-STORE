@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 import { Container } from "@/components/common/Container";
 import { T } from "@/components/common/T";
 import { getStoreInfo } from "@/services/catalogue";
@@ -18,7 +19,7 @@ export async function LegalPage({ title, swahili, sections }: { title: string; s
           <ul className="mt-3 list-disc space-y-2 pl-5">{points.map((point) => <li key={point}>{point}</li>)}</ul>
         </section>
       ))}
-      <h2 className="mt-8 text-xl font-bold text-navy">Contact KYPHER STORE</h2>
+      <h2 className="mt-8 text-xl font-bold text-navy">Contact {brand.name}</h2>
       {info.contact_phone && <p className="mt-2">Phone and WhatsApp: {info.contact_phone}</p>}
       {info.contact_email && <p>Email: {info.contact_email}</p>}
     </Container>

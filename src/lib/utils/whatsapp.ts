@@ -1,3 +1,4 @@
+import { brand } from "@/config/brand";
 type Order = {
   reference: string;
   customer_name: string;
@@ -24,7 +25,7 @@ export function whatsappLink(order: Order) {
     ? `Items: ${money(order.subtotal)}\nDelivery: ${money(order.delivery_fee)}\nTotal: ${money(order.total)}`
     : `Items: ${money(order.subtotal)}\nWe will confirm the delivery fee based on your location.`;
   const lines = [
-    `Hello ${order.customer_name}, your KYPHER STORE order ${order.reference} ${updates[order.status] ?? "has been received."}`,
+    `Hello ${order.customer_name}, your ${brand.name} order ${order.reference} ${updates[order.status] ?? "has been received."}`,
   ];
   if (order.status !== "cancelled") lines.push(amounts);
   if (order.status === "pending" && order.delivery_fee_set) lines.push("Please reply to confirm your order.");
