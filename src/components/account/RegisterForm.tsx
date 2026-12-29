@@ -36,6 +36,7 @@ export function RegisterForm() {
       </ul>
       <TextField label="Confirm password" name="confirm" type={type} autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} error={confirm && confirm !== password ? "The passwords do not match." : undefined} />
       <label className="flex gap-2"><input type="checkbox" checked={isVisible} onChange={(e) => setIsVisible(e.target.checked)} /> Show password</label>
+      <p className="text-sm">By creating an account you agree to our <a href="/terms" target="_blank" className="underline">Terms</a> and <a href="/privacy" target="_blank" className="underline">Privacy policy</a>.</p>
       <p role="status">{state.message}</p>
       <Button type="submit" disabled={isPending || !isStrongPassword(password) || password !== confirm}>{isPending ? "Please wait…" : "Create account"}</Button>
     </form>

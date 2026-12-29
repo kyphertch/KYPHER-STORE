@@ -10,9 +10,9 @@ export function LanguageToggle() {
   }
 
   return (
-    <button type="button" onClick={toggle} className="rounded-md border border-white/50 px-2 py-1 text-sm font-semibold sm:order-last sm:ml-3">
-      <span className="lang-en">Kiswahili</span>
-      <span className="lang-sw">English</span>
+    <button type="button" onClick={toggle} aria-label="Change language / Badili lugha" className="ml-auto mr-1 flex size-9 shrink-0 items-center justify-center rounded-full border border-white/40 text-xs font-bold sm:order-last sm:ml-3 sm:mr-0">
+      <span className="lang-en">SW</span>
+      <span className="lang-sw">EN</span>
     </button>
   );
 }

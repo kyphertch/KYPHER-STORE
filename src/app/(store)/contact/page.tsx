@@ -17,9 +17,7 @@ export default async function ContactPage() {
     ["Ordering", "You need an account to place an order. Follow its progress under Account."],
     ["Payment", "Pay by cash or mobile money when your order is delivered."],
     ["Delivery", deliveryNote],
-    ["Returns and warranty", "Contact us about a problem with your order. A full returns policy has not been published yet."],
-    ["Terms of use", "Prices are in Tanzanian shillings. An order is subject to stock, and we may contact you to confirm it. You may cancel while it is still pending."],
-    ["Your information", "We use your name, phone, email and address to manage your account and deliver your orders."],
+    ["Returns", "You may cancel within 7 days of receiving your goods. Faulty or wrong items are our responsibility. See the Terms and conditions."],
   ];
 
   const phone = info.contact_phone;

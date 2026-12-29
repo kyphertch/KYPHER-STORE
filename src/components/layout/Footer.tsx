@@ -12,6 +12,10 @@ export function Footer() {
           <p className="font-bold">{siteConfig.name}</p>
           <p className="mt-1"><T en="Electronics retail in Tanzania." sw="Duka la vifaa vya umeme Tanzania." /></p>
         </div>
+        <p className="flex gap-4 text-sm sm:order-last">
+          <Link href="/terms" className="underline"><T en="Terms" sw="Masharti" /></Link>
+          <Link href="/privacy" className="underline"><T en="Privacy" sw="Faragha" /></Link>
+        </p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {mainNavigation.map(({ label, sw, href }) => (

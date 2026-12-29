@@ -4,5 +4,5 @@ import { getProducts } from "@/services/catalogue";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const products = await getProducts();
-  return ["", "/products", "/contact", ...products.map((p) => `/products/${p.id}`)].map((path) => ({ url: `${siteConfig.url}${path}` }));
+  return ["", "/products", "/contact", "/terms", "/privacy", ...products.map((p) => `/products/${p.id}`)].map((path) => ({ url: `${siteConfig.url}${path}` }));
 }
